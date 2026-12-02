@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Ленивцев 🦥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .presentation {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Медленная, плавная анимация */
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            color: #a8e063;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #56ab2f;
+        }
+
+        .content {
+            font-size: 1.3em;
+            line-height: 1.8;
+            max-width: 800px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+            text-align: center;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .fact-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .fact-card h3 {
+            color: #a8e063;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .quiz-question {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(10px);
+            border-color: #a8e063;
+        }
+
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.6);
+            border-color: #2ecc71;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(231, 76, 60, 0.6);
+            border-color: #e74c3c;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 35px;
+            background: rgba(168, 224, 99, 0.2);
+            border: 2px solid #a8e063;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: #a8e063;
+            color: #0f2027;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(168, 224, 99, 0.5);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #56ab2f, #a8e063);
+            transition: width 0.8s ease;
+            z-index: 1000;
+            border-radius: 0 3px 3px 0;
+        }
+
+        /* Floating Background Elements */
+        .floater {
+            position: fixed;
+            font-size: 3em;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .leaf-1 { top: 10%; left: 5%; animation: float 20s infinite ease-in-out; }
+        .leaf-2 { top: 60%; right: 10%; animation: float 25s infinite ease-in-out reverse; }
+        .leaf-3 { bottom: 15%; left: 15%; animation: float 18s infinite ease-in-out 2s; }
+        .sloth-hang { 
+            top: -20px; 
+            right: 5%; 
+            font-size: 5em; 
+            animation: sway 6s infinite ease-in-out; 
+            transform-origin: top center;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(10deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .highlight {
+            color: #a8e063;
+            font-weight: 900;
+        }
+
+        .alert-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(15, 32, 39, 0.95);
+            padding: 30px 50px;
+            border-radius: 20px;
+            border: 2px solid #a8e063;
+            text-align: center;
+            font-size: 1.3em;
+            z-index: 2000;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .alert-box.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.8em; }
+            .content { font-size: 1.1em; padding: 25px; }
+            .fact-card { padding: 20px; }
+            .nav-btn { padding: 12px 25px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Фоновые элементы -->
+    <div class="floater leaf-1">🍃</div>
+    <div class="floater leaf-2">🌿</div>
+    <div class="floater leaf-3">🍀</div>
+    <div class="floater sloth-hang">🦥</div>
+
+    <div class="presentation">
+        <!-- Слайд 1: Титульный -->
+        <div class="slide active">
+            <h1>🦥 Мир Ленивцев</h1>
+            <div class="content">
+                <p style="font-size: 1.4em; margin-bottom: 20px; color: #a8e063;">Мастера дзена и короли медленной жизни</p>
+                <p>Интерактивное путешествие в кроны тропических лесов Центральной и Южной Америки.</p>
+                <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">Нажмите «Вперёд» или используйте стрелки на клавиатуре →</p>
+            </div>
+        </div>
+
+        <!-- Слайд 2: Кто они такие -->
+        <div class="slide">
+            <h2>Кто такие ленивцы?</h2>
+            <div class="content">
+                <p>Ленивцы — это <span class="highlight">млекопитающие</span>, которые проводят почти всю свою жизнь, вися вниз головой на ветвях деревьев.</p>
+                <br>
+                <p>Их название на латыни (<em>Folivora</em>) означает <strong>«поедающие листья»</strong>. Их главный враг — не хищники, а собственная медлительность и вырубка лесов.</p>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Виды -->
+        <div class="slide">
+            <h2>Два основных вида</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <span class="fact-icon">🦥</span>
+                    <h3>Трёхпалые ленивцы</h3>
+                    <p>Имеют 3 пальца на передних лапах. Более мелкие, медленные и травоядные. Имеют «улыбающееся» лицо благодаря особенностям мускулатуры.</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">🦧</span>
+                    <h3>Двупалые ленивцы</h3>
+                    <p>Имеют 2 пальца на передних лапах. Чуть крупнее, более активны ночью и всеядны (могут есть насекомых и мелких ящериц).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Удивительные факты -->
+        <div class="slide">
+            <h2>Безумные факты</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <span class="fact-icon">🦠</span>
+                    <h3>Зелёная шуба</h3>
+                    <p>В их шерсти живут симбиотические водоросли и моль. Это даёт отличную маскировку и даже подкармливает ленивца (они иногда лижут шерсть).</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">🏊</span>
+                    <h3>Олимпийские пловцы</h3>
+                    <p>Несмотря на неуклюжесть на суше, в воде они невероятно грациозны и могут задерживать дыхание до <span class="highlight">40 минут</span> (дольше, чем дельфины!).</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">🚽</span>
+                    <h3>Опасный туалет</h3>
+                    <p>Раз в неделю они спускаются на землю, чтобы закопать экскременты. Это самый опасный момент: более 50% смертей ленивцев происходит именно так.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: Викторина 1 -->
+        <div class="slide">
+            <h2>Проверь себя!</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Как часто ленивец спускается с дерева, чтобы сходить в туалет?</div>
+                <div class="quiz-options" id="quiz1">
+                    <div class="quiz-option" data-correct="false">Каждый день</div>
+                    <div class="quiz-option" data-correct="true">Примерно раз в неделю</div>
+                    <div class="quiz-option" data-correct="false">Они вообще не ходят в туалет</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Викторина 2 -->
+        <div class="slide">
+            <h2>Ещё вопросик 🦥</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">Сколько времени может потребоваться ленивцу, чтобы переварить один лист?</div>
+                <div class="quiz-options" id="quiz2">
+                    <div class="quiz-option" data-correct="false">Около 2 часов</div>
+                    <div class="quiz-option" data-correct="false">Около 24 часов</div>
+                    <div class="quiz-option" data-correct="true">До 30 дней!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 7: Охрана природы -->
+        <div class="slide">
+            <h2>🌍 Им нужна наша помощь</h2>
+            <div class="content">
+                <p>Ленивцы очень уязвимы. Основные угрозы:</p>
+                <br>
+                <p>🔹 <span class="highlight">Вырубка тропических лесов</span> (потеря дома)</p>
+                <p>🔹 <span class="highlight">Линии электропередач</span> (ленивцы медленно пересекают их и получают удар током)</p>
+                <p>🔹 <span class="highlight">Браконьерство</span> (продажа детёнышей как домашних питомцев)</p>
+                <br>
+                <p style="font-size: 1.1em; margin-top: 20px;">Поддержка заповедников и отказ от покупки диких животных — лучший способ помочь им сохранить их медленный и спокойный мир.</p>
+            </div>
+        </div>
+
+        <!-- Слайд 8: Финал -->
+        <div class="slide">
+            <h1>Спасибо за внимание!</h1>
+            <div class="content">
+                <p style="font-size: 1.6em;">🦥 Не спешите. Дышите. Будьте как ленивец.</p>
+                <p style="margin-top: 30px; opacity: 0.8;">Презентация создана с любовью к природе</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" disabled>← Назад</button>
+        <button class="nav-btn" id="nextBtn">Вперёд →</button>
+    </div>
+
+    <div class="alert-box" id="alertBox"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const alertBox = document.getElementById('alertBox');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Обновляем прогресс-бар
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            
+            // Управление состоянием кнопок
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.textContent = 'Финиш 🏁';
+            } else {
+                nextBtn.textContent = 'Вперёд →';
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        });
+
+        // Навигация клавишами
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Логика викторины
+        function showAlert(message, isSuccess) {
+            alertBox.textContent = message;
+            alertBox.style.borderColor = isSuccess ? '#2ecc71' : '#e74c3c';
+            alertBox.classList.add('show');
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 2500);
+        }
+
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                const parent = this.parentElement;
+                
+                // Блокируем повторные нажатия в этом квизе
+                if (parent.classList.contains('answered')) return;
+                parent.classList.add('answered');
+
+                parent.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.style.cursor = 'default';
+                    if (opt.getAttribute('data-correct') === 'true') {
+                        opt.classList.add('correct');
+                    }
+                });
+                
+                if (!isCorrect) {
+                    this.classList.add('incorrect');
+                    showAlert('❌ Мимо! Но теперь вы знаете правильный ответ.', false);
+                } else {
+                    showAlert('✅ Абсолютно верно! Вы настоящий эксперт по ленивцам!', true);
+                }
+            });
+        });
+
+        // Инициализация
+        showSlide(0);
+    </script>
+</body>
+</html>
